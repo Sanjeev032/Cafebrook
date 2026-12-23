@@ -1,0 +1,89 @@
+:root{--cream:#fdf9f3;--ink:#202018;--rust:#7e3316;--sage:#52634c;--line:#d8c7be}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Manrope,sans-serif}
+body.entry-playing{overflow:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+#entry-animation{position:fixed;inset:0;z-index:100;background:#090807;transition:opacity:.9s ease,visibility:.9s}
+#entry-animation.done{opacity:0;visibility:hidden;pointer-events:none}
+#entry-video{width:100%;height:100%;object-fit:cover}
+.entry-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.04),rgba(0,0,0,.5))}
+.entry-brand{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;color:white;font:600 24px Fraunces,serif}
+.entry-brand img{width:46px;height:46px;border-radius:50%;background:white}
+.site-header{height:76px;display:flex;align-items:center;padding:0 5vw;gap:40px;background:rgba(253,249,243,.94);border-bottom:1px solid rgba(32,32,24,.1);position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:12px;font-family:Fraunces,serif;font-weight:600}
+.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--rust);color:white;font:500 12px DM Mono,monospace}
+.brand-mark{overflow:hidden;background:white}
+.brand-mark img{width:100%;height:100%;object-fit:cover}
+.site-header nav{margin-left:auto;display:flex;gap:34px;font-size:14px}
+.site-header nav a{padding:27px 0;border-bottom:2px solid transparent}
+.site-header nav a.active{border-color:var(--rust)}
+.header-cta{border:1px solid var(--ink);padding:10px 16px;font-size:13px}
+.hero{height:calc(100vh - 76px);min-height:620px;position:relative;color:white}
+.hero>img{position:absolute;inset:0}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(25,18,12,.78),rgba(25,18,12,.12) 68%)}
+.hero-content{position:absolute;left:9%;top:50%;transform:translateY(-50%);max-width:670px}
+.eyebrow,.kicker{font:500 11px DM Mono,monospace;text-transform:uppercase;letter-spacing:.16em}
+.eyebrow.dark{color:var(--rust)}
+h1,h2,h3{font-family:Fraunces,serif;margin:0}
+h1{font-size:clamp(56px,7vw,104px);line-height:.88;letter-spacing:-.045em}
+.hero-content>p:not(.eyebrow){font-size:18px;line-height:1.6;max-width:530px;margin:28px 0}
+.actions{display:flex;align-items:center;gap:30px}
+.button{padding:14px 20px;font-size:13px;font-weight:600}
+.button-light{background:white;color:var(--ink)}
+.text-link span{margin-left:8px}
+.featured,.menu-section{padding:110px 8vw}
+.section-heading{max-width:760px;margin-bottom:48px}
+.section-heading h2,.story h2,.visit h2{font-size:clamp(48px,6vw,78px);line-height:.95;letter-spacing:-.035em}
+.section-heading>p:not(.eyebrow){color:#665e58;line-height:1.7}
+.drink-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.drink-card{border-top:1px solid var(--ink);padding-top:18px}
+.drink-image{height:360px;margin-bottom:22px;overflow:hidden}
+.drink-card h3{font-size:27px;margin:8px 0}
+.drink-card>p:not(.kicker){color:#665e58;font-size:14px;line-height:1.55}
+.drink-card strong{display:block;margin-top:18px;font:500 13px DM Mono,monospace}
+.menu-section{background:#f1ede7}
+.filters{display:flex;gap:8px;margin-bottom:32px}
+.filters button{border:1px solid #b9a99f;background:transparent;padding:9px 15px;border-radius:30px;cursor:pointer}
+.filters button.active{background:var(--rust);color:white;border-color:var(--rust)}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.menu-item{display:flex;justify-content:space-between;gap:20px;padding:24px 0;border-top:1px solid #c8bdb5}
+.menu-item h3{font-size:24px}
+.menu-item p{color:#665e58;font-size:13px}
+.menu-item strong{font:500 13px DM Mono,monospace}
+.menu-item.hidden{display:none}
+.story{display:grid;grid-template-columns:1fr 1fr;min-height:760px;padding:0}
+.story-image{height:760px}
+.story-copy{padding:110px 9vw;display:flex;flex-direction:column;justify-content:center}
+.story-copy>p:not(.eyebrow){line-height:1.8;color:#665e58}
+.story-notes{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:35px;border-top:1px solid var(--line);padding-top:25px}
+.story-notes span{font:500 11px DM Mono,monospace;color:var(--rust)}
+.story-notes h3{font-size:22px;margin:10px 0}
+.story-notes p{font-size:13px;color:#665e58}
+.visit{background:#273126;color:white;padding:100px 8vw}
+.visit-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:50px}
+.visit-grid{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid rgba(255,255,255,.3)}
+.visit-card{padding:35px 30px 0 0;border-right:1px solid rgba(255,255,255,.3);min-height:340px}
+.visit-card+ .visit-card{padding-left:30px}
+.visit-card:nth-child(2n){border-right:0}
+.visit-card blockquote{font-family:Fraunces,serif;font-size:18px;line-height:1.35;margin:18px 0 5px}
+.visit-card small{display:block;color:rgba(255,255,255,.68);margin-bottom:10px}
+.visit-card h3{font-size:27px;margin:15px 0}
+.visit-card dl div{display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.2);padding:12px 0}
+.visit-card a{display:inline-block;margin-top:25px;border-bottom:1px solid white;padding-bottom:4px}
+.contact label{display:block;font-size:11px;margin:10px 0}
+.contact input,.contact textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.5);color:white;padding:7px 0}
+.contact button{background:white;color:var(--ink);border:0;padding:10px 14px;margin-top:8px}
+footer{height:130px;padding:0 5vw;display:flex;align-items:center;gap:30px;font-size:12px}
+footer p:nth-last-child(2){margin-left:auto}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){
+  .site-header nav{display:none}.header-cta{margin-left:auto}
+  .hero{height:760px}.hero-content{left:7%;right:7%}.hero-content h1{font-size:58px}
+  .drink-grid,.menu-grid,.story,.visit-grid{grid-template-columns:1fr}
+  .drink-image{height:420px}.story-image{height:480px}.story-copy{padding:70px 8vw}
+  .visit-heading{display:block}.visit-card,.visit-card+.visit-card{border-right:0;border-bottom:1px solid rgba(255,255,255,.3);padding:30px 0}
+}
